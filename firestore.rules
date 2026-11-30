@@ -1,0 +1,122 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in [
+          "ElVDtEn9xbaOAfRpvmgXQlPJ7ZD2",
+          "hKqjf4bJjIhI1QgMaEoXHsxx30G3"
+        ];
+    }
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isAuthenticated()
+        && resource.data.uid == request.auth.uid;
+    }
+
+    match /solicitacoes/{solicitacaoId} {
+
+      allow create: if isAuthenticated()
+
+        && request.resource.data.keys().hasAll([
+          "uid",
+          "fornecedor",
+          "documento",
+          "endereco",
+          "valor",
+          "dataPagamento",
+          "formaPagamento",
+          "dadosPagamento",
+          "empresaNota",
+          "solicitante",
+          "motivo",
+          "status",
+          "criadoEm"
+        ])
+
+        && request.resource.data.keys().hasOnly([
+          "uid",
+          "fornecedor",
+          "documento",
+          "endereco",
+          "valor",
+          "dataPagamento",
+          "formaPagamento",
+          "dadosPagamento",
+          "empresaNota",
+          "solicitante",
+          "motivo",
+          "status",
+          "criadoEm"
+        ])
+
+        && request.resource.data.uid == request.auth.uid
+
+        && request.resource.data.fornecedor is string
+        && request.resource.data.fornecedor.size() > 0
+
+        && request.resource.data.documento is string
+        && request.resource.data.documento.size() > 0
+
+        && request.resource.data.endereco is string
+
+        && request.resource.data.valor is number
+        && request.resource.data.valor > 0
+
+        && request.resource.data.dataPagamento is string
+        && request.resource.data.formaPagamento is string
+        && request.resource.data.dadosPagamento is string
+
+        && request.resource.data.empresaNota is string
+        && (
+          request.resource.data.empresaNota == "SOLO VIVO"
+          || request.resource.data.empresaNota == "REGINALDO"
+        )
+
+        && request.resource.data.solicitante is string
+        && request.resource.data.solicitante.size() > 0
+
+        && request.resource.data.motivo is string
+        && request.resource.data.motivo.size() > 0
+
+        && request.resource.data.status == "Solicitado"
+        && request.resource.data.criadoEm == request.time;
+
+      allow read: if isAdmin() || isOwner();
+
+      allow update: if isAdmin()
+        && request.resource.data.keys().hasAll([
+          "uid",
+          "fornecedor",
+          "documento",
+          "endereco",
+          "valor",
+          "dataPagamento",
+          "formaPagamento",
+          "dadosPagamento",
+          "empresaNota",
+          "solicitante",
+          "motivo",
+          "status",
+          "criadoEm"
+        ])
+        && request.resource.data.documento is string
+        && request.resource.data.documento.size() > 0
+        && request.resource.data.empresaNota is string
+        && (
+          request.resource.data.empresaNota == "SOLO VIVO"
+          || request.resource.data.empresaNota == "REGINALDO"
+        )
+        && !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(["numeroNota", "temNota"]);
+
+      allow delete: if isAdmin();
+    }
+  }
+}
