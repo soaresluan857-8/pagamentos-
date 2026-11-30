@@ -41,7 +41,7 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
 
       <header class="topbar">
 
-        <a href="/pagamentos-/" class="brand">
+        <a href="https://soaresluan857-8.github.io/pagamentos-/" class="brand">
           <div class="brand-icon">P</div>
 
           <div class="brand-info">
@@ -114,11 +114,6 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
             <div class="field">
               <label for="documento">CPF / CNPJ *</label>
               <input id="documento" name="documento" required placeholder="Somente números">
-            </div>
-
-            <div class="field span-2">
-              <label for="endereco">Endereço</label>
-              <input id="endereco" name="endereco" placeholder="Endereço do fornecedor">
             </div>
 
             <div class="field">
@@ -199,7 +194,7 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
       </section>
 
     </main>
-  `),KS(),qS()}function KS(){let e=document.querySelector(`#payment-form`);e.addEventListener(`submit`,async t=>{t.preventDefault();let n=document.querySelector(`#submit-request`),r=document.querySelector(`#form-message`);n.disabled=!0,n.textContent=`Enviando solicitação...`;try{let t=await WS(),n=new FormData(e),i=Number(n.get(`valor`));if(!Number.isFinite(i)||i<=0)throw Error(`Informe um valor maior que zero.`);let a={uid:t.uid,fornecedor:String(n.get(`fornecedor`)||``).trim(),documento:String(n.get(`documento`)||``).trim(),endereco:String(n.get(`endereco`)||``).trim(),valor:i,dataPagamento:String(n.get(`dataPagamento`)||``),formaPagamento:String(n.get(`formaPagamento`)||``),dadosPagamento:String(n.get(`dadosPagamento`)||``).trim(),empresaNota:String(n.get(`empresaNota`)||``),solicitante:String(n.get(`solicitante`)||``).trim(),motivo:String(n.get(`motivo`)||``).trim(),status:`Solicitado`,criadoEm:ng()};await cS(Eh(bS,`solicitacoes`),a),e.reset(),BS(r,`Solicitação enviada com sucesso!`,`success`),qS()}catch(e){console.error(`Erro ao enviar:`,e),BS(r,`Erro: ${e.code||e.message}`,`error`)}finally{n.disabled=!1,n.textContent=`Enviar solicitação`}})}async function qS(){let e=document.querySelector(`#my-requests`);if(e){ES&&=(ES(),null),e.innerHTML=`<div class="pc-loading">Autenticando solicitante...</div>`;try{JS((await WS()).uid)}catch(t){console.error(`Falha na autenticação anônima:`,t),e.innerHTML=`
+  `),KS(),qS()}function KS(){let e=document.querySelector(`#payment-form`);e.addEventListener(`submit`,async t=>{t.preventDefault();let n=document.querySelector(`#submit-request`),r=document.querySelector(`#form-message`);n.disabled=!0,n.textContent=`Enviando solicitação...`;try{let t=await WS(),n=new FormData(e),i=Number(n.get(`valor`));if(!Number.isFinite(i)||i<=0)throw Error(`Informe um valor maior que zero.`);let a={uid:t.uid,fornecedor:String(n.get(`fornecedor`)||``).trim(),documento:String(n.get(`documento`)||``).trim(),endereco:``,valor:i,dataPagamento:String(n.get(`dataPagamento`)||``),formaPagamento:String(n.get(`formaPagamento`)||``),dadosPagamento:String(n.get(`dadosPagamento`)||``).trim(),empresaNota:String(n.get(`empresaNota`)||``),solicitante:String(n.get(`solicitante`)||``).trim(),motivo:String(n.get(`motivo`)||``).trim(),status:`Solicitado`,criadoEm:ng()};await cS(Eh(bS,`solicitacoes`),a),e.reset(),BS(r,`Solicitação enviada com sucesso!`,`success`),qS()}catch(e){console.error(`Erro ao enviar:`,e),BS(r,`Erro: ${e.code||e.message}`,`error`)}finally{n.disabled=!1,n.textContent=`Enviar solicitação`}})}async function qS(){let e=document.querySelector(`#my-requests`);if(e){ES&&=(ES(),null),e.innerHTML=`<div class="pc-loading">Autenticando solicitante...</div>`;try{JS((await WS()).uid)}catch(t){console.error(`Falha na autenticação anônima:`,t),e.innerHTML=`
       <div class="pc-message error">
         <strong>Falha na autenticação do solicitante</strong>
         <p>Código: ${$(t.code||`desconhecido`)}</p>
@@ -249,7 +244,6 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
           <details class="pc-detail">
             <summary>Consultar dados completos</summary>
             <p><strong>Documento:</strong> ${$(e.documento||`Não informado`)}</p>
-            <p><strong>Endereço:</strong> ${$(e.endereco||`Não informado`)}</p>
             <p><strong>NOTA:</strong> ${$(e.empresaNota||`Não informada`)}</p>
             <p><strong>Dados de pagamento:</strong> ${$(e.dadosPagamento||`Não informado`)}</p>
             <p><strong>Justificativa:</strong> ${$(e.motivo||`Não informada`)}</p>
@@ -310,7 +304,7 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
 
         </form>
 
-        <a href="/pagamentos-/" class="back-link">← Voltar para solicitações</a>
+        <a href="https://soaresluan857-8.github.io/pagamentos-/" class="back-link">← Voltar para solicitações</a>
 
       </section>
     </main>
@@ -667,7 +661,6 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
 
           <p><strong>Fornecedor:</strong> ${$(e.fornecedor)}</p>
           <p><strong>CPF/CNPJ:</strong> ${$(e.documento||`Não informado`)}</p>
-          <p><strong>Endereço:</strong> ${$(e.endereco||`Não informado`)}</p>
           <p><strong>NOTA:</strong> ${$(e.empresaNota||`Não informada`)}</p>
           <p><strong>Dados de pagamento:</strong> ${$(e.dadosPagamento||`Não informado`)}</p>
           <p><strong>Solicitante:</strong> ${$(e.solicitante)}</p>
@@ -794,11 +787,6 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
             <input id="edit-valor" name="valor" type="number" min="0.01" step="0.01" required value="${Number(t.valor||0)}">
           </div>
 
-          <div class="field span-2">
-            <label for="edit-endereco">Endereço</label>
-            <input id="edit-endereco" name="endereco" value="${$(t.endereco||``)}">
-          </div>
-
           <div class="field">
             <label for="edit-dataPagamento">Data do pagamento *</label>
             <input id="edit-dataPagamento" name="dataPagamento" type="date" required value="${$(t.dataPagamento||``)}">
@@ -852,7 +840,7 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
 
       </form>
     </section>
-  `,document.body.appendChild(n);let r=()=>n.remove();n.querySelector(`#close-edit-request`).addEventListener(`click`,r),n.addEventListener(`click`,e=>{e.target===n&&r()}),n.querySelector(`#edit-request-form`).addEventListener(`submit`,async t=>{if(t.preventDefault(),!MS()){alert(`Acesso administrativo não autorizado.`),r();return}let i=t.currentTarget,a=new FormData(i),o=Number(a.get(`valor`)),s=n.querySelector(`#save-edit-request`),c=n.querySelector(`#edit-request-message`);if(!Number.isFinite(o)||o<=0)BS(c,`Informe um valor maior que zero.`,`error`);else{s.disabled=!0,s.textContent=`Salvando...`;try{await oS(Dh(_S,`solicitacoes`,e),{fornecedor:String(a.get(`fornecedor`)||``).trim(),documento:String(a.get(`documento`)||``).trim(),endereco:String(a.get(`endereco`)||``).trim(),valor:o,dataPagamento:String(a.get(`dataPagamento`)||``),formaPagamento:String(a.get(`formaPagamento`)||``),empresaNota:String(a.get(`empresaNota`)||``),dadosPagamento:String(a.get(`dadosPagamento`)||``).trim(),solicitante:String(a.get(`solicitante`)||``).trim(),motivo:String(a.get(`motivo`)||``).trim(),observacaoAdmin:String(a.get(`observacaoAdmin`)||``).trim(),atualizadoEm:ng(),atualizadoPor:gS.currentUser?.email||`Administrador`}),alert(`Solicitação atualizada com sucesso.`),r()}catch(e){console.error(`Erro ao editar solicitação:`,e),BS(c,`Falha ao salvar: ${e.code||e.message}`,`error`),s.disabled=!1,s.textContent=`Salvar alterações`}}})}function iC(){if(!MS()){alert(`Acesso administrativo não autorizado.`);return}document.querySelector(`#admin-profile-modal`)?.remove();let e=gS.currentUser,t=document.createElement(`div`);t.id=`admin-profile-modal`,t.style.cssText=`position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;`,t.innerHTML=`
+  `,document.body.appendChild(n);let r=()=>n.remove();n.querySelector(`#close-edit-request`).addEventListener(`click`,r),n.addEventListener(`click`,e=>{e.target===n&&r()}),n.querySelector(`#edit-request-form`).addEventListener(`submit`,async t=>{if(t.preventDefault(),!MS()){alert(`Acesso administrativo não autorizado.`),r();return}let i=t.currentTarget,a=new FormData(i),o=Number(a.get(`valor`)),s=n.querySelector(`#save-edit-request`),c=n.querySelector(`#edit-request-message`);if(!Number.isFinite(o)||o<=0)BS(c,`Informe um valor maior que zero.`,`error`);else{s.disabled=!0,s.textContent=`Salvando...`;try{await oS(Dh(_S,`solicitacoes`,e),{fornecedor:String(a.get(`fornecedor`)||``).trim(),documento:String(a.get(`documento`)||``).trim(),valor:o,dataPagamento:String(a.get(`dataPagamento`)||``),formaPagamento:String(a.get(`formaPagamento`)||``),empresaNota:String(a.get(`empresaNota`)||``),dadosPagamento:String(a.get(`dadosPagamento`)||``).trim(),solicitante:String(a.get(`solicitante`)||``).trim(),motivo:String(a.get(`motivo`)||``).trim(),observacaoAdmin:String(a.get(`observacaoAdmin`)||``).trim(),atualizadoEm:ng(),atualizadoPor:gS.currentUser?.email||`Administrador`}),alert(`Solicitação atualizada com sucesso.`),r()}catch(e){console.error(`Erro ao editar solicitação:`,e),BS(c,`Falha ao salvar: ${e.code||e.message}`,`error`),s.disabled=!1,s.textContent=`Salvar alterações`}}})}function iC(){if(!MS()){alert(`Acesso administrativo não autorizado.`);return}document.querySelector(`#admin-profile-modal`)?.remove();let e=gS.currentUser,t=document.createElement(`div`);t.id=`admin-profile-modal`,t.style.cssText=`position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;`,t.innerHTML=`
     <section class="panel" style="width:min(900px,100%);margin:auto;max-height:none;">
 
       <div class="panel-heading">

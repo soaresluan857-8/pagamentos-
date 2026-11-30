@@ -200,7 +200,7 @@ function layout(conteudo) {
 
       <header class="topbar">
 
-        <a href="${import.meta.env.BASE_URL}" class="brand">
+        <a href="https://soaresluan857-8.github.io/pagamentos-/" class="brand">
           <div class="brand-icon">P</div>
 
           <div class="brand-info">
@@ -301,11 +301,6 @@ function renderizarLancamento() {
             <div class="field">
               <label for="documento">CPF / CNPJ *</label>
               <input id="documento" name="documento" required placeholder="Somente números">
-            </div>
-
-            <div class="field span-2">
-              <label for="endereco">Endereço</label>
-              <input id="endereco" name="endereco" placeholder="Endereço do fornecedor">
             </div>
 
             <div class="field">
@@ -422,7 +417,7 @@ function configurarFormulario() {
         uid: usuario.uid,
         fornecedor: String(dados.get("fornecedor") || "").trim(),
         documento: String(dados.get("documento") || "").trim(),
-        endereco: String(dados.get("endereco") || "").trim(),
+        endereco: "",
         valor,
         dataPagamento: String(dados.get("dataPagamento") || ""),
         formaPagamento: String(dados.get("formaPagamento") || ""),
@@ -566,7 +561,6 @@ function consultarHistorico(uid) {
           <details class="pc-detail">
             <summary>Consultar dados completos</summary>
             <p><strong>Documento:</strong> ${escapar(item.documento || "Não informado")}</p>
-            <p><strong>Endereço:</strong> ${escapar(item.endereco || "Não informado")}</p>
             <p><strong>NOTA:</strong> ${escapar(item.empresaNota || "Não informada")}</p>
             <p><strong>Dados de pagamento:</strong> ${escapar(item.dadosPagamento || "Não informado")}</p>
             <p><strong>Justificativa:</strong> ${escapar(item.motivo || "Não informada")}</p>
@@ -641,7 +635,7 @@ function renderizarLoginAdmin() {
 
         </form>
 
-        <a href="${import.meta.env.BASE_URL}" class="back-link">← Voltar para solicitações</a>
+        <a href="https://soaresluan857-8.github.io/pagamentos-/" class="back-link">← Voltar para solicitações</a>
 
       </section>
     </main>
@@ -1400,7 +1394,6 @@ function renderizarListaAdmin() {
 
           <p><strong>Fornecedor:</strong> ${escapar(item.fornecedor)}</p>
           <p><strong>CPF/CNPJ:</strong> ${escapar(item.documento || "Não informado")}</p>
-          <p><strong>Endereço:</strong> ${escapar(item.endereco || "Não informado")}</p>
           <p><strong>NOTA:</strong> ${escapar(item.empresaNota || "Não informada")}</p>
           <p><strong>Dados de pagamento:</strong> ${escapar(item.dadosPagamento || "Não informado")}</p>
           <p><strong>Solicitante:</strong> ${escapar(item.solicitante)}</p>
@@ -1576,11 +1569,6 @@ function abrirEdicaoSolicitacao(id) {
             <input id="edit-valor" name="valor" type="number" min="0.01" step="0.01" required value="${Number(item.valor || 0)}">
           </div>
 
-          <div class="field span-2">
-            <label for="edit-endereco">Endereço</label>
-            <input id="edit-endereco" name="endereco" value="${escapar(item.endereco || "")}">
-          </div>
-
           <div class="field">
             <label for="edit-dataPagamento">Data do pagamento *</label>
             <input id="edit-dataPagamento" name="dataPagamento" type="date" required value="${escapar(item.dataPagamento || "")}">
@@ -1676,7 +1664,6 @@ function abrirEdicaoSolicitacao(id) {
         await updateDoc(doc(db, "solicitacoes", id), {
           fornecedor: String(dados.get("fornecedor") || "").trim(),
           documento: String(dados.get("documento") || "").trim(),
-          endereco: String(dados.get("endereco") || "").trim(),
           valor,
           dataPagamento: String(dados.get("dataPagamento") || ""),
           formaPagamento: String(dados.get("formaPagamento") || ""),
