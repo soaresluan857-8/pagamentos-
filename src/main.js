@@ -294,8 +294,8 @@ function renderizarLancamento() {
           <div class="form-grid">
 
             <div class="field">
-              <label for="fornecedor">Fornecedor / Beneficiário *</label>
-              <input id="fornecedor" name="fornecedor" required placeholder="Nome do fornecedor">
+              <label for="fornecedor">Nome *</label>
+              <input id="fornecedor" name="fornecedor" required placeholder="Digite o nome">
             </div>
 
             <div class="field">
@@ -1555,7 +1555,7 @@ function abrirEdicaoSolicitacao(id) {
         <div class="form-grid">
 
           <div class="field">
-            <label for="edit-fornecedor">Fornecedor / Beneficiário *</label>
+            <label for="edit-fornecedor">Nome *</label>
             <input id="edit-fornecedor" name="fornecedor" required value="${escapar(item.fornecedor)}">
           </div>
 
