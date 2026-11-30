@@ -41,7 +41,7 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
 
       <header class="topbar">
 
-        <a href="/lancamento" class="brand">
+        <a href="/pagamentos-/" class="brand">
           <div class="brand-icon">P</div>
 
           <div class="brand-info">
@@ -310,7 +310,7 @@ Total Duration: ${c-l}ms`),J.resolve({didRun:!0,sequenceNumbersCollected:r,targe
 
         </form>
 
-        <a href="/lancamento" class="back-link">← Voltar para solicitações</a>
+        <a href="/pagamentos-/" class="back-link">← Voltar para solicitações</a>
 
       </section>
     </main>

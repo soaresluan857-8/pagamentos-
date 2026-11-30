@@ -200,7 +200,7 @@ function layout(conteudo) {
 
       <header class="topbar">
 
-        <a href="/lancamento" class="brand">
+        <a href="${import.meta.env.BASE_URL}" class="brand">
           <div class="brand-icon">P</div>
 
           <div class="brand-info">
@@ -641,7 +641,7 @@ function renderizarLoginAdmin() {
 
         </form>
 
-        <a href="/lancamento" class="back-link">← Voltar para solicitações</a>
+        <a href="${import.meta.env.BASE_URL}" class="back-link">← Voltar para solicitações</a>
 
       </section>
     </main>
