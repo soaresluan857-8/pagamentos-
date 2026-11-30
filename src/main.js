@@ -327,9 +327,18 @@ function renderizarLancamento() {
             </div>
 
             <div class="field">
-              <label for="empresaNota">NOTA *</label>
-              <select id="empresaNota" name="empresaNota" required>
+              <label for="temNota">Tem nota fiscal? *</label>
+              <select id="temNota" name="temNota" required>
                 <option value="">Selecione</option>
+                <option value="Sim">Sim</option>
+                <option value="Não">Não</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="empresaNota">NOTA (opcional)</label>
+              <select id="empresaNota" name="empresaNota">
+                <option value="">Selecione (opcional)</option>
                 <option value="SOLO VIVO">SOLO VIVO</option>
                 <option value="REGINALDO">REGINALDO</option>
               </select>
@@ -421,6 +430,7 @@ function configurarFormulario() {
         valor,
         dataPagamento: String(dados.get("dataPagamento") || ""),
         formaPagamento: String(dados.get("formaPagamento") || ""),
+        temNota: String(dados.get("temNota") || ""),
         dadosPagamento: String(dados.get("dadosPagamento") || "").trim(),
         empresaNota: String(dados.get("empresaNota") || ""),
         solicitante: String(dados.get("solicitante") || "").trim(),
@@ -535,6 +545,11 @@ function consultarHistorico(uid) {
               <small>Valor solicitado</small>
               <strong>${dinheiro(item.valor)}</strong>
             </div>
+            <div>
+              <small>Tem nota fiscal?</small>
+              <strong>${escapar(item.temNota || (item.empresaNota ? "Sim" : "Não informado"))}</strong>
+            </div>
+
 
             <div>
               <small>Empresa da nota</small>
@@ -560,6 +575,7 @@ function consultarHistorico(uid) {
 
           <details class="pc-detail">
             <summary>Consultar dados completos</summary>
+            <p><strong>Tem nota fiscal?:</strong> ${escapar(item.temNota || (item.empresaNota ? "Sim" : "Não informado"))}</p>
             <p><strong>Documento:</strong> ${escapar(item.documento || "Não informado")}</p>
             <p><strong>NOTA:</strong> ${escapar(item.empresaNota || "Não informada")}</p>
             <p><strong>Dados de pagamento:</strong> ${escapar(item.dadosPagamento || "Não informado")}</p>
@@ -1359,6 +1375,11 @@ function renderizarListaAdmin() {
         </div>
 
         <div class="pc-request-grid" style="padding:0 18px 16px;">
+          <div>
+            <small>Tem nota fiscal?</small>
+            <strong>${escapar(item.temNota || (item.empresaNota ? "Sim" : "Não informado"))}</strong>
+          </div>
+
 
           <div>
             <small>Empresa da nota</small>
@@ -1393,6 +1414,7 @@ function renderizarListaAdmin() {
           <summary>Ver todos os dados</summary>
 
           <p><strong>Fornecedor:</strong> ${escapar(item.fornecedor)}</p>
+          <p><strong>Tem nota fiscal?:</strong> ${escapar(item.temNota || (item.empresaNota ? "Sim" : "Não informado"))}</p>
           <p><strong>CPF/CNPJ:</strong> ${escapar(item.documento || "Não informado")}</p>
           <p><strong>NOTA:</strong> ${escapar(item.empresaNota || "Não informada")}</p>
           <p><strong>Dados de pagamento:</strong> ${escapar(item.dadosPagamento || "Não informado")}</p>
@@ -1582,9 +1604,17 @@ function abrirEdicaoSolicitacao(id) {
           </div>
 
           <div class="field">
-            <label for="edit-empresaNota">NOTA *</label>
-            <select id="edit-empresaNota" name="empresaNota" required>
-              <option value="">Selecione</option>
+            <label for="edit-temNota">Tem nota fiscal? *</label>
+            <select id="edit-temNota" name="temNota" required>
+              <option value="Sim" ${(item.temNota || (item.empresaNota ? "Sim" : "Não")) === "Sim" ? "selected" : ""}>Sim</option>
+              <option value="Não" ${(item.temNota || (item.empresaNota ? "Sim" : "Não")) === "Não" ? "selected" : ""}>Não</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="edit-empresaNota">NOTA (opcional)</label>
+            <select id="edit-empresaNota" name="empresaNota">
+              <option value="">Selecione (opcional)</option>
               <option value="SOLO VIVO" ${item.empresaNota === "SOLO VIVO" ? "selected" : ""}>SOLO VIVO</option>
               <option value="REGINALDO" ${item.empresaNota === "REGINALDO" ? "selected" : ""}>REGINALDO</option>
             </select>
@@ -1666,6 +1696,7 @@ function abrirEdicaoSolicitacao(id) {
           documento: String(dados.get("documento") || "").trim(),
           valor,
           dataPagamento: String(dados.get("dataPagamento") || ""),
+          temNota: String(dados.get("temNota") || ""),
           formaPagamento: String(dados.get("formaPagamento") || ""),
           empresaNota: String(dados.get("empresaNota") || ""),
           dadosPagamento: String(dados.get("dadosPagamento") || "").trim(),
